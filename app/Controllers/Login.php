@@ -7,6 +7,7 @@ use CodeIgniter\RESTful\ResourceController;
 use CodeIgniter\API\ResponseTrait;
 use App\Models\UserModel;
 use Firebase\JWT\JWT;
+use Myth\Auth\Password;
 
 class Login extends ResourceController
 {
@@ -37,11 +38,7 @@ class Login extends ResourceController
             return $this->failNotFound('Akun tidak ditemukan');
         }
 
-use Myth\Auth\Password;
-
-// ...
-
-        $verified = Password::verify($this->request->getVar('password'), $user['password']);
+        $verified = password_verify($this->request->getVar('password'), $user['password']);
         if (!$verified) {
             return $this->fail('Password salah');
         }
